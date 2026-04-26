@@ -1,0 +1,16 @@
+.git
+.github
+.codex
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+bin/
+/server
+coverage.out
+*.exe
+*.out
+*.swp
+*.test

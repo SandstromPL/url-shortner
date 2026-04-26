@@ -9,9 +9,15 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 
-# Copy source code and build
-COPY . .
-RUN go build -o server ./cmd/server
+# Copy only the source needed for the build.
+# This is clearer than a broad COPY . . and makes context issues easier to debug.
+COPY cmd ./cmd
+COPY internal ./internal
+COPY migrations ./migrations
+COPY README.md ./
+COPY ARCHITECTURE.md ./
+
+RUN test -d /app/cmd/server && go build -o server ./cmd/server
 
 # ---- Run stage ----
 # Use a tiny Alpine image — final image is ~15MB instead of ~1GB

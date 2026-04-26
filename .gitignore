@@ -1,20 +1,16 @@
+.codex
 .env
 .env.*
 !.env.example
-*.exe
-*.out
-server
+/server
 
-# Go build / test artifacts
-bin/
-coverage.out
-*.test
-
-# OS / editor files
 .DS_Store
 .idea/
 .vscode/
+bin/
+coverage.out
+*.exe
+*.out
 *.swp
-
-#Readme
+*.test
 task.md
