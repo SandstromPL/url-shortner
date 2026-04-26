@@ -228,3 +228,5 @@ Today this project is more than just a proof of concept:
 - **Version 2** makes it easier to deploy, verify, and operate.
 
 It is still best described as a **production-style MVP backend** rather than a fully enterprise-hardened system, but it is meaningfully stronger now than the original prototype.
+
+For project structure and architecture flow, see [ARCHITECTURE.md](./ARCHITECTURE.md).
