@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+*.exe
+*.out
+server
+
+# Go build / test artifacts
+bin/
+coverage.out
+*.test
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+#Readme
+task.md
