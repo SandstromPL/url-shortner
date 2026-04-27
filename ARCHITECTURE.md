@@ -30,30 +30,47 @@ scaleurl/
 flowchart TD
     A[Client] --> B[Chi Router<br/>cmd/server/main.go]
 
-    B --> C[Public Routes]
-    B --> D[Protected Routes]
+    subgraph R[Routing Layer]
+        direction LR
+        B --> C
+        B --> D
+        C[Public Routes]
+        D[Protected Routes]
+    end
 
-    C --> E[Auth Handlers<br/>register / login]
-    C --> F[Redirect Handler<br/>GET /:code]
+    subgraph H[Handler Layer]
+        direction LR
+        C --> G[Auth Handlers<br/>register / login]
+        C --> H1[Redirect Handler<br/>GET /:code]
+        D --> E[Auth Middleware<br/>JWT validation]
+        E --> I[Link Handlers<br/>list / delete]
+        E --> K[Analytics Handler]
+        E --> F[Rate Limit Middleware<br/>POST /api/shorten]
+        F --> J[Shorten Handler]
+        H1 --> L[Async Click Logging]
+    end
 
-    D --> G[Auth Middleware<br/>JWT validation]
-    G --> H[Rate Limit Middleware<br/>POST /api/shorten]
-    G --> I[Link Handlers<br/>shorten / list / delete]
-    G --> J[Analytics Handler]
+    subgraph S[Storage Layer]
+        M[(PostgreSQL)]
+        N[(Redis Cache)]
+        O[(users)]
+        P[(links)]
+        Q[(clicks)]
+        R1[(cached short links)]
+    end
 
-    E --> K[PostgreSQL]
-    I --> K
-    J --> K
+    G --> M
+    J --> M
+    I --> M
+    K --> M
 
-    F --> L[Redis Cache]
-    F --> K
-    F --> M[Async Click Logging]
-    M --> K
+    H1 --> N
+    H1 --> M
+    J --> N
+    L --> M
 
-    I --> L
-
-    K --> N[(users)]
-    K --> O[(links)]
-    K --> P[(clicks)]
-    L --> Q[(cached short links)]
+    M --> O
+    M --> P
+    M --> Q
+    N --> R1
 ```
